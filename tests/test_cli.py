@@ -57,6 +57,18 @@ class CLITests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_invalid_growth_limit_does_not_leave_a_report(self):
+        report = self.directory / "should-not-exist.json"
+
+        result = self.run_cli(
+            "diff", self.old, self.new,
+            "--json", report, "--max-flash-delta", "not-a-size",
+        )
+
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("invalid size", result.stderr)
+        self.assertFalse(report.exists())
+
     def test_check_enforces_absolute_limits(self):
         failed = self.run_cli("check", self.old, "--flash", "351", "--ram", "160")
         passed = self.run_cli("check", self.old, "--flash", "352", "--ram", "160")

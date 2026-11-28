@@ -80,6 +80,8 @@ def _scan(args):
 
 
 def _diff(args):
+    flash = parse_size(args.max_flash_delta) if args.max_flash_delta is not None else None
+    ram = parse_size(args.max_ram_delta) if args.max_ram_delta is not None else None
     result = compare(load_elf(args.old), load_elf(args.new))
     print(render_diff(result, args.top))
     payload = comparison_dict(result)
@@ -87,8 +89,6 @@ def _diff(args):
         write_json(args.json, payload)
     if args.html:
         write_report(args.html, payload)
-    flash = parse_size(args.max_flash_delta) if args.max_flash_delta is not None else None
-    ram = parse_size(args.max_ram_delta) if args.max_ram_delta is not None else None
     violations = check_growth(result, flash=flash, ram=ram)
     _print_violations(violations, growth=True)
     return int(bool(violations))
