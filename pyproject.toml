@@ -17,6 +17,9 @@ classifiers = [
   "Topic :: Software Development :: Embedded Systems",
 ]
 
+[project.scripts]
+fwsize = "fwsize.cli:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
